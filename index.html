@@ -1,18 +1,316 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Compare two OpenAPI 3.x specs. Mechanical noise auto-settles. Breaking changes wait on a human. Export migration notes from settled + acked cases only."
-    />
-    <title>OpenAPI Diff Room</title>
-    <script type="module" crossorigin src="./assets/index-D_nfMMic.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CdnvPTbS.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arshdeep Singh</title>
+  <meta name="description" content="Arshdeep Singh — Systems & Applied AI Engineer. 41 merged external OSS PRs, multimodal clinical triage, causal compiler debugging, and local AI harnesses.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem("arsh-theme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#top" aria-label="Arshdeep Singh, back to top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 18 10 6h2l6 12"/>
+          <path d="M7.5 13h9"/>
+        </svg>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#cuims-metrics">CUIMS Clear</a>
+        <a href="#oss">Open Source</a>
+        <a href="#projects">Projects</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" id="cmd-open" aria-haspopup="dialog" aria-controls="cmdk">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="search-label">Search…</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+        <span class="v-sep" aria-hidden="true"></span>
+        <a class="icon-btn" href="https://github.com/Arshgill01" target="_blank" rel="noopener" aria-label="GitHub profile">
+          <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch color theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="content">
+    <div class="container" id="top">
+
+      <!-- Profile Header -->
+      <section class="profile" aria-label="Profile">
+        <div class="profile-avatar">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/112647474?v=4" alt="Arshdeep Singh" width="144" height="144" decoding="async">
+        </div>
+        <div class="profile-body">
+          <div class="profile-plate" aria-hidden="true">
+            <span class="mono-dim">github.com/Arshgill01</span>
+          </div>
+          <h1 class="profile-name">Arshdeep Singh</h1>
+          <p class="profile-role">Systems &amp; Applied AI Engineer</p>
+        </div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Overview Grid -->
+      <section class="overview" aria-label="Overview">
+        <div class="overview-lead">
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-grad"/></svg></span>
+            <p>B.Tech Computer Science Engineering <span class="at">@</span> Chandigarh University <span class="muted">(2024 – 2028)</span></p>
+          </div>
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-merge"/></svg></span>
+            <p>41 merged external OSS PRs <span class="at">·</span> <span class="muted">cachix/devenv, omnigent, google-labs-code/design.md</span></p>
+          </div>
+        </div>
+        <div class="overview-grid">
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <p>Mohali, India</p>
+          </div>
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <p><time class="mono" id="ist-clock">--:--</time> <span class="muted">IST · GMT+5:30</span></p>
+          </div>
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <p><button type="button" class="copy-link" id="copy-email">arshgill6120@gmail.com</button></p>
+          </div>
+          <div class="intro-item">
+            <span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <p>Python, Rust, TypeScript, Swift, C++</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Elsewhere Grid -->
+      <section class="social" aria-label="Elsewhere">
+        <ul class="social-grid">
+          <li>
+            <a class="social-item" href="https://github.com/Arshgill01" target="_blank" rel="noopener">
+              <span class="social-icon"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg></span>
+              <span class="social-text"><span class="social-title">GitHub</span><span class="social-handle">@Arshgill01</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-item" href="https://x.com/clasher11102" target="_blank" rel="noopener">
+              <span class="social-icon"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-x"/></svg></span>
+              <span class="social-text"><span class="social-title">X</span><span class="social-handle">@clasher11102</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social-item" href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf" target="_blank" rel="noopener">
+              <span class="social-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="social-text"><span class="social-title">CUIMS Clear</span><span class="social-handle">290 users · 5.0★</span></span>
+              <svg class="icon social-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- About -->
+      <section class="panel" id="about" aria-labelledby="about-title">
+        <header class="panel-header"><h2 class="panel-title" id="about-title">About</h2></header>
+        <div class="panel-content prose">
+          <p>The hardest problems in ML systems are not the ones that fail loudly, but the ones that look fine on paper while quietly breaking underneath. That is the thread running through my work: triage systems that need to hold up in high-stakes settings, models that must stay coherent across long tasks, and agents that have to recover when context degrades rather than only succeed in clean conditions.</p>
+          <p>Outside research prototypes, I spend most of my time shipping developer tooling and contributing directly to production open-source codebases—including 17 merged PRs in <code>cachix/devenv</code>, 8 in <code>omnigent-ai/omnigent</code>, and 2 in <code>google-labs-code/design.md</code>—alongside practical tools like CUIMS Clear, which is used weekly by 290+ students with a 5.0 rating across 18 reviews.</p>
+        </div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- GitHub Contributions -->
+      <section class="panel" id="contributions" aria-labelledby="contrib-title">
+        <header class="panel-header panel-header-split">
+          <h2 class="panel-title" id="contrib-title">GitHub Contributions</h2>
+          <span class="mono-meta" id="hm-readout">4,384 in the last year · Nov 2025 – Nov 2026</span>
+        </header>
+        <div class="panel-content plate-dot">
+          <div class="hm-scroll">
+            <div class="hm-grid" id="hm-grid" role="img" aria-label="365-day GitHub contribution heatmap"></div>
+          </div>
+          <div class="hm-foot">
+            <span>Organic activity · 83 rest days · median 3/day</span>
+            <span class="hm-legend" aria-hidden="true">
+              Less
+              <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+              More
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Shipped Product Telemetry: CUIMS Clear -->
+      <section class="panel" id="cuims-metrics" aria-labelledby="cuims-title">
+        <header class="panel-header panel-header-split">
+          <h2 class="panel-title" id="cuims-title">Shipped · CUIMS Clear <span class="count">(v1.1.0)</span></h2>
+          <a class="header-link" href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+        </header>
+        <div class="telem-kpis" aria-label="CUIMS Clear key metrics">
+          <div class="telem-kpi">
+            <span class="telem-val">290</span>
+            <span class="telem-key">Active weekly users</span>
+            <span class="telem-sub">+285.4% vs prior 30d</span>
+          </div>
+          <div class="telem-kpi">
+            <span class="telem-val">5.0 ★</span>
+            <span class="telem-key">18 ratings · 12 reviews</span>
+            <span class="telem-sub">100% five-star</span>
+          </div>
+          <div class="telem-kpi">
+            <span class="telem-val">228</span>
+            <span class="telem-key">30-day avg weekly</span>
+            <span class="telem-sub">Oct 22 – Nov 20, 2026</span>
+          </div>
+          <div class="telem-kpi">
+            <span class="telem-val">100%</span>
+            <span class="telem-key">On-device CAPTCHA</span>
+            <span class="telem-sub">0 external OCR calls</span>
+          </div>
+        </div>
+        <div class="telem-body">
+          <div class="telem-chart-col plate-dot">
+            <div class="telem-chart-head">
+              <span class="mono-meta">Weekly active users (Oct 22 – Nov 20)</span>
+              <span class="mono-meta" id="cuims-hover">Nov 20 · 290 users</span>
+            </div>
+            <svg class="telem-svg" id="cuims-svg" viewBox="0 0 420 132" role="img" aria-label="CUIMS Clear weekly active users growing from 168 to 290"></svg>
+          </div>
+          <div class="telem-break-col">
+            <div class="break-block">
+              <div class="break-title"><span>Rating distribution</span><span class="mono-meta">18 / 18</span></div>
+              <div class="bar-row">
+                <span class="bar-lbl">5★</span>
+                <span class="bar-track"><i style="width:100%"></i></span>
+                <span class="bar-val">100%</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-lbl">1–4★</span>
+                <span class="bar-track"><i style="width:0%"></i></span>
+                <span class="bar-val">0%</span>
+              </div>
+            </div>
+            <div class="break-block" id="cuims-os"></div>
+            <div class="break-block" id="cuims-region"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Experience -->
+      <section class="panel" id="experience" aria-labelledby="exp-title">
+        <header class="panel-header"><h2 class="panel-title" id="exp-title">Experience</h2></header>
+        <div class="entries" id="exp-entries"></div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Open Source -->
+      <section class="panel" id="oss" aria-labelledby="oss-title">
+        <header class="panel-header panel-header-split">
+          <h2 class="panel-title" id="oss-title">Open Source<sup>41</sup></h2>
+          <a class="header-link" href="https://github.com/pulls?q=is%3Apr+author%3AArshgill01+is%3Amerged+-user%3AArshgill01" target="_blank" rel="noopener">GitHub query ↗</a>
+        </header>
+        <div class="entries" id="oss-entries"></div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Projects -->
+      <section class="panel" id="projects" aria-labelledby="projects-title">
+        <header class="panel-header panel-header-split">
+          <h2 class="panel-title" id="projects-title">Projects<sup>6</sup></h2>
+          <a class="header-link" href="https://github.com/Arshgill01?tab=repositories" target="_blank" rel="noopener">All repos ↗</a>
+        </header>
+        <div class="entries" id="project-entries"></div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Stack -->
+      <section class="panel" id="stack" aria-labelledby="stack-title">
+        <header class="panel-header"><h2 class="panel-title" id="stack-title">Stack</h2></header>
+        <div class="panel-content stack-groups" id="stack-groups"></div>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <!-- Honors -->
+      <section class="panel" id="honors" aria-labelledby="honors-title">
+        <header class="panel-header"><h2 class="panel-title" id="honors-title">Honors &amp; Rankings</h2></header>
+        <ul class="honors-list" id="honors-list"></ul>
+      </section>
+
+      <div class="separator" aria-hidden="true"></div>
+
+      <footer class="site-footer">
+        <span>Arshdeep Singh · Mohali, India</span>
+        <span class="mono-dim">Built by hand · <kbd>⌘K</kbd> to jump</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied arshgill6120@gmail.com</div>
+
+  <!-- Native Modal Command Menu -->
+  <dialog id="cmdk" closedby="any" aria-labelledby="cmdk-title">
+    <div class="cmdk-head">
+      <h2 id="cmdk-title" class="sr-only">Command menu</h2>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="cmdk-input" placeholder="Type a project, repo, or section…" autocomplete="off" autofocus>
+      <form method="dialog"><button type="submit" class="cmdk-esc">Esc</button></form>
+    </div>
+    <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
