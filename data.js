@@ -86,6 +86,19 @@ window.PORTFOLIO_DATA = {
   ],
   projects: [
     {
+      id: "rl-environments",
+      name: "RL Environments for Coding Agents",
+      year: "2026",
+      stack: ["Python", "Rust", "TypeScript", "Go", "Docker", "Differential Oracles"],
+      metric: "Opus 5.5 high: 24.4–30.9% · 50+ tasks · 28 domains",
+      url: "https://github.com/Arshgill01/rl-environments",
+      liveUrl: "https://arshgill01.github.io/rl-environments/",
+      liveLabel: "Evidence Portfolio ↗",
+      summary: "Brownfield coding-agent benchmarks and deterministic verifiers calibrated against GPT-6.1/6.2 Sol, GPT-6.2 Astra, Gemini 4 Carbon, and Claude Opus 5.5.",
+      silentFailure: "Frontier agents solve 46 of 50 well-specified tasks (SQLite, SMT solvers, CSS Grid, PG16 SQL, TC39 JS) in 9–20 minutes, while flawed graders produce fake low scores.",
+      invariant: "Official compiler conformance oracles (typegate3 Python 3.12 at 30.89%, tsgate TS 5.8 at 24.37%, rustgate2 Rust borrowck/NLL, Deskline 3 IMAP/SMTP with 122/122 mutants), zero-point tamper gates, and bit-exact determinism."
+    },
+    {
       id: "triage",
       name: "Multimodal AI Triage Assistant",
       year: "2026",
@@ -126,9 +139,10 @@ window.PORTFOLIO_DATA = {
       name: "CUIMS Clear",
       year: "2026",
       stack: ["JavaScript", "WebExtensions", "On-Device Vision"],
-      metric: "290 active users · 5.0★ (18 ratings)",
+      metric: "304 users · 5.0★ (21 ratings)",
       url: "https://github.com/Arshgill01/cuims-clear",
       liveUrl: "https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf",
+      liveLabel: "Chrome Web Store ↗",
       summary: "Chrome & Firefox utility for Chandigarh University students with on-device CAPTCHA recognition, local attendance calculation, and quiet mode—zero external OCR services.",
       silentFailure: "Portal CAPTCHA solvers break silently under font jitter or leak student credentials to third-party OCR APIs.",
       invariant: "Local glyph matching + whole-image scoring with confidence gates and regression fixtures running 100% client-side.",
@@ -221,11 +235,11 @@ window.PORTFOLIO_DATA = {
     version: "v1.1.0",
     published: "Sep 21, 2026",
     updated: "Nov 1, 2026",
-    activeUsers: 290,
-    avgWeekly: 228,
-    growthPct: "+285.4%",
+    activeUsers: 304,
+    avgWeekly: 287,
+    growthPct: "+69.5%",
     rating: "5.0",
-    totalRatings: 18,
+    totalRatings: 21,
     writtenReviews: 12,
     weeklySeries: [
       { d: "Oct 22", u: 168 }, { d: "Oct 23", u: 184 }, { d: "Oct 24", u: 188 },
@@ -242,9 +256,8 @@ window.PORTFOLIO_DATA = {
       { label: "Linux / Other", pct: 4 }
     ],
     regionBreakdown: [
-      { label: "India", pct: 79 },
-      { label: "United States", pct: 18 },
-      { label: "Other", pct: 3 }
+      { label: "India", pct: 80 },
+      { label: "United States", pct: 20 }
     ]
   },
   stack: [

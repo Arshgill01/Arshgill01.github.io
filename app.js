@@ -200,8 +200,8 @@
   D.projects.forEach((p, i) => {
     const det = document.createElement("details");
     det.className = "entry";
-    if (i === 0 || i === 2) det.open = true;
-    const storeLink = p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener">Chrome Web Store ↗</a>` : "";
+    if (i === 0 || i === 3) det.open = true;
+    const storeLink = p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener">${p.liveLabel || "Live ↗"}</a>` : "";
     det.innerHTML = `
       <summary>
         <div class="entry-main">
@@ -282,6 +282,7 @@
   const openBtn = document.getElementById("cmd-open");
 
   const entries = [
+    { label: "RL Environments Portfolio", meta: "Opus 5.5 high: 24–31%", href: "https://arshgill01.github.io/rl-environments/", ext: true },
     { label: "About", meta: "Section", href: "#about", ext: false },
     { label: "Open Source (41 merged)", meta: "Section", href: "#oss", ext: false },
     { label: "Projects", meta: "Section", href: "#projects", ext: false },
