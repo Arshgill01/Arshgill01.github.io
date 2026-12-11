@@ -33,15 +33,12 @@
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   </svg>
 
   <a class="skip-link" href="#content">Skip to main content</a>
@@ -55,7 +52,7 @@
             <path d="M7.5 13h9"/>
           </svg>
         </a>
-        <a class="brand-crumb" href="#top"><b>arshgill01</b><span class="hide-xs"> / portfolio</span></a>
+        <a class="brand-crumb" href="#top"><b>arshgill01</b></a>
       </div>
 
       <nav class="topnav" aria-label="Primary sections">
@@ -95,62 +92,49 @@
 
   <main class="shell" id="content">
 
-    <!-- Band 1: Hero (7/5 Split) + Static-Fallback Flush 4-Cell Signal Strip -->
+    <!-- Band 1: Open Editorial Hero + Flush 4-Cell Signal Strip -->
     <section class="band" id="top" aria-label="Profile and headline metrics">
       <div class="hero">
-        <div class="hero-left">
-          <div>
+        <div class="hero-id">
+          <img class="avatar" src="avatar.jpg" fetchpriority="high" alt="" width="76" height="76" decoding="async">
+          <div class="hero-title-col">
             <div class="eyebrow"><span class="nw">Systems &amp; Applied AI Engineer</span> <span class="nw">· HackerRank Technical Contributor</span></div>
             <h1>Arshdeep Singh</h1>
-            <p class="lede">
-              I build <strong>deterministic RL environments for coding agents</strong> (holding Claude Opus 5.5 at high effort to 24.4–30.9% pass rates), contribute to production Rust/Python developer tooling (<strong>41 merged external PRs</strong>), and ship offline ML and browser systems.
-            </p>
-            <div class="print-contact">arshgill6120@gmail.com · arshgill01.github.io/rl-environments/</div>
-          </div>
-          <div class="hero-actions">
-            <a class="ghost-btn primary" href="https://arshgill01.github.io/rl-environments/" target="_blank" rel="noopener">RL Environments Ledger ↗</a>
-            <button class="ghost-btn email-btn" type="button" id="copy-email" aria-label="Copy email arshgill6120@gmail.com" title="Copy email address">
-              <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
-              <span>arshgill6120@gmail.com</span>
-            </button>
-            <button class="ghost-btn" type="button" id="print-btn" title="Export A4 PDF">
-              <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>
-              <span>PDF</span>
-            </button>
-            <a class="ghost-btn" href="https://x.com/clasher11102" target="_blank" rel="noopener">
-              <svg class="ico ico-fill" aria-hidden="true"><use href="#i-x"/></svg>
-              <span>@clasher11102</span>
-            </a>
+            <div class="hero-meta">
+              <span>B.Tech CSE · Chandigarh University <span class="nw">(2024–28)</span></span>
+              <span class="nw">· Mohali, India<span class="ist-live"> (<time class="mono" id="ist-clock">--:--</time> IST)</span></span>
+              <span class="nw print-only-meta">· github.com/Arshgill01</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-right">
-          <img class="avatar" src="avatar.jpg" fetchpriority="high" alt="" width="84" height="84" decoding="async">
-          <ul class="facts">
-            <li>
-              <svg class="ico" aria-hidden="true"><use href="#i-grad"/></svg>
-              <span>B.Tech CSE · Chandigarh University <span class="dim nw">(2024–28)</span></span>
-            </li>
-            <li>
-              <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-              <span>Mohali, India<span class="ist-live"> · <time class="mono" id="ist-clock">--:--</time> <span class="dim">IST</span></span></span>
-            </li>
-            <li>
-              <svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>
-              <span>Python, Rust, C++, TypeScript, Swift</span>
-            </li>
-            <li class="print-only-fact">
-              <svg class="ico ico-fill" aria-hidden="true"><use href="#i-github"/></svg>
-              <span>github.com/Arshgill01</span>
-            </li>
-          </ul>
+        <p class="lede">
+          I build <strong>deterministic RL environments for coding agents</strong> (holding Claude Opus 5.5 at high effort to 24.4–30.9% pass rates), contribute to production Rust and Python tooling (<strong>41 merged external PRs</strong>), and ship offline ML and browser systems.
+        </p>
+
+        <div class="print-contact">arshgill6120@gmail.com · arshgill01.github.io/rl-environments/</div>
+
+        <div class="hero-actions">
+          <a class="ghost-btn primary" href="https://arshgill01.github.io/rl-environments/" target="_blank" rel="noopener">RL Environments Ledger ↗</a>
+          <button class="ghost-btn email-btn" type="button" id="copy-email" aria-label="Copy email arshgill6120@gmail.com" title="Copy email address">
+            <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span>arshgill6120@gmail.com</span>
+          </button>
+          <button class="ghost-btn" type="button" id="print-btn" title="Export A4 PDF">
+            <svg class="ico" aria-hidden="true"><use href="#i-print"/></svg>
+            <span>PDF</span>
+          </button>
+          <a class="ghost-btn" href="https://x.com/clasher11102" target="_blank" rel="noopener">
+            <svg class="ico ico-fill" aria-hidden="true"><use href="#i-x"/></svg>
+            <span>@clasher11102</span>
+          </a>
         </div>
       </div>
 
-      <!-- Pre-populated static fallback hydrated from data.js for zero CLS & no-JS resilience -->
+      <!-- Static-fallback flush 4-cell KPI strip hydrated from data.js -->
       <div class="strip" id="kpi-strip">
-        <a class="cell" href="https://arshgill01.github.io/rl-environments/" target="_blank" rel="noopener">
-          <span class="k"><span>Live holds (Opus 5.5 hi)</span><span class="k-arr" aria-hidden="true">↗</span></span>
+        <a class="cell" href="#rl-proof">
+          <span class="k"><span>Live holds (Opus 5.5 hi)</span><span class="k-arr" aria-hidden="true">↓</span></span>
           <span class="v hold">24.4–30.9%</span>
           <span class="m"><span class="nw">2 live</span> <span class="nw">· 46/52 falsified</span></span>
         </a>
@@ -174,66 +158,65 @@
 
     <div class="hatch-band" aria-hidden="true"></div>
 
-    <!-- Band 2: Flagship Proof Split (RL Environments | CUIMS Clear) -->
-    <section class="band split-50" id="flagship" aria-label="Flagship engineering proof">
-      <article class="col-l" id="rl-proof" aria-labelledby="rl-title">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rl-title">RL Environments<span class="sec-count" id="rl-count"></span></h2>
-          <div class="head-links">
-            <a class="head-link" href="https://arshgill01.github.io/rl-environments/" target="_blank" rel="noopener">Evidence Ledger ↗</a>
-            <a class="head-link" href="https://github.com/Arshgill01/rl-environments" target="_blank" rel="noopener">GitHub ↗</a>
+    <!-- Band 2: RL Environments (Full-Width Single Editorial Focus) -->
+    <section class="band" id="rl-proof" aria-labelledby="rl-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="rl-title">RL Environments<span class="sec-count" id="rl-count"></span></h2>
+        <div class="head-links">
+          <a class="head-link" href="https://arshgill01.github.io/rl-environments/" target="_blank" rel="noopener">Evidence Ledger ↗</a>
+          <a class="head-link" href="https://github.com/Arshgill01/rl-environments" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="sec-body">
+        <div class="viz-box">
+          <div class="viz-head">
+            <span class="viz-lbl" id="rl-viz-lbl"></span>
+            <span class="viz-sub" id="rl-viz-sub"></span>
+          </div>
+          <div class="rl-key" role="group" aria-label="Score chart legend">
+            <span class="rl-leg"><i class="ld hold"></i>Live hold</span>
+            <span class="rl-leg"><i class="ld med"></i>Partial</span>
+            <span class="rl-leg"><i class="ld regrade"></i>Regrade</span>
+            <span class="rl-leg"><i class="ld range"></i>Hi range</span>
+            <span class="rl-leg"><i class="ld cand"></i>Retro</span>
+            <span class="rl-leg"><i class="ld dead"></i>Retired</span>
+          </div>
+          <svg class="mini-svg" id="rl-svg" role="group"></svg>
+          <div class="viz-readout" id="rl-readout" aria-live="polite"></div>
+          <div class="sr-only">
+            <table aria-label="Featured RL environments summary">
+              <thead><tr><th>Task</th><th>Language</th><th>Score</th><th>Note</th></tr></thead>
+              <tbody id="rl-sr-body"></tbody>
+            </table>
           </div>
         </div>
-        <div class="proof-body">
-          <div class="viz-box">
-            <div class="viz-head">
-              <span class="viz-lbl" id="rl-viz-lbl"></span>
-              <span class="viz-sub" id="rl-viz-sub"></span>
-            </div>
-            <div class="rl-key" role="group" aria-label="Score chart legend">
-              <span class="rl-leg"><i class="ld hold"></i>Live hold</span>
-              <span class="rl-leg"><i class="ld med"></i>Partial</span>
-              <span class="rl-leg"><i class="ld regrade"></i>Regrade</span>
-              <span class="rl-leg"><i class="ld range"></i>Hi range</span>
-              <span class="rl-leg"><i class="ld cand"></i>Retro</span>
-              <span class="rl-leg"><i class="ld dead"></i>Retired</span>
-            </div>
-            <svg class="mini-svg" id="rl-svg" role="group"></svg>
-            <div class="viz-readout" id="rl-readout" aria-live="polite"></div>
-            <div class="sr-only">
-              <table aria-label="Featured RL environments summary">
-                <thead><tr><th>Task</th><th>Language</th><th>Score</th><th>Note</th></tr></thead>
-                <tbody id="rl-sr-body"></tbody>
-              </table>
-            </div>
-          </div>
 
-          <ul class="proof-list" id="rl-bullets"></ul>
+        <ul class="proof-list" id="rl-bullets"></ul>
 
-          <div class="proof-foot">
-            <span class="head-meta" id="rl-foot-meta"></span>
-            <div class="tags">
-              <span class="tag">Python 3.12</span>
-              <span class="tag">TypeScript 5.8</span>
-              <span class="tag">Rust</span>
-              <span class="tag">Go 1.23</span>
-              <span class="tag">Docker</span>
-            </div>
-          </div>
+        <div class="inline-meta">
+          <span id="rl-foot-meta"></span>
+          <span class="meta-stack">Python 3.12 · TypeScript 5.8 · Rust · Go 1.23 · Docker</span>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="col-r" id="cuims" aria-labelledby="cuims-title">
-        <div class="sec-head">
-          <h2 class="sec-title" id="cuims-title">Shipped · CUIMS Clear<span class="sec-count" id="cuims-ver"></span></h2>
-          <div class="head-links">
-            <a class="head-link" href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf" target="_blank" rel="noopener">Chrome Web Store ↗</a>
-            <a class="head-link" href="https://github.com/Arshgill01/cuims-clear" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
+    <div class="hatch-band" aria-hidden="true"></div>
+
+    <!-- Band 3: Shipped · CUIMS Clear (Full-Width Single Editorial Focus) -->
+    <section class="band" id="cuims" aria-labelledby="cuims-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="cuims-title">Shipped · CUIMS Clear<span class="sec-count" id="cuims-ver"></span></h2>
+        <div class="head-links">
+          <a class="head-link" href="https://chromewebstore.google.com/detail/amlobigbjldbogimakmfndkdaekcdbkf" target="_blank" rel="noopener">Chrome Web Store ↗</a>
+          <a class="head-link" href="https://github.com/Arshgill01/cuims-clear" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-        <div class="proof-body">
-          <div class="sub-kpis" id="cuims-kpis"></div>
+      </div>
 
+      <div class="sec-body">
+        <div class="sub-kpis" id="cuims-kpis"></div>
+
+        <div class="cuims-grid">
           <div class="viz-box">
             <div class="viz-head">
               <span class="viz-lbl" id="cuims-chart-lbl"></span>
@@ -248,65 +231,55 @@
             </div>
           </div>
 
-          <div class="cuims-breaks">
+          <div class="cuims-side">
             <div class="break-box" id="cuims-os"></div>
             <div class="break-box" id="cuims-region"></div>
           </div>
-
-          <div class="proof-foot">
-            <span class="head-meta" id="cuims-tech-line"></span>
-            <div class="tags">
-              <span class="tag">WebExtensions</span>
-              <span class="tag">On-Device Vision</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <div class="hatch-band" aria-hidden="true"></div>
-
-    <!-- Band 3: Open Source (7 cols) | Experience + Honors + Technical Stack (5 cols, balanced bottom rail!) -->
-    <section class="band split-75" aria-label="Open source, experience, honors, and technical stack">
-      <div class="col-l" id="oss">
-        <div class="sec-head">
-          <h2 class="sec-title">Open Source<span class="sec-count" id="oss-total-label"></span></h2>
-          <div class="head-links">
-            <a class="head-link" href="https://github.com/pulls?q=is%3Apr+author%3AArshgill01+is%3Amerged+-user%3AArshgill01" target="_blank" rel="noopener">Live GitHub query ↗</a>
-          </div>
-        </div>
-        <div class="oss-list" id="oss-list"></div>
-        <div class="oss-foot" id="oss-foot"></div>
-      </div>
-
-      <div class="col-r">
-        <div id="experience">
-          <div class="sec-head">
-            <h2 class="sec-title">Experience</h2>
-          </div>
-          <div id="exp-wrap"></div>
         </div>
 
-        <div id="honors">
-          <div class="sec-head">
-            <h2 class="sec-title">Honors &amp; Rankings</h2>
-            <span class="head-meta">2024 – 2026</span>
-          </div>
-          <ul class="honors-list" id="honors-list"></ul>
-        </div>
-
-        <div id="stack">
-          <div class="sec-head">
-            <h2 class="sec-title">Technical Stack</h2>
-          </div>
-          <div class="stack-grid" id="stack-grid"></div>
+        <div class="inline-meta">
+          <span id="cuims-tech-line"></span>
+          <span class="meta-stack">WebExtensions · On-Device Vision</span>
         </div>
       </div>
     </section>
 
     <div class="hatch-band" aria-hidden="true"></div>
 
-    <!-- Band 4: Selected Systems & ML Projects (2x3 Flush Hairline Grid) -->
+    <!-- Band 4: Open Source (Clean Scannable Rows with Progressive PR Disclosure) -->
+    <section class="band" id="oss" aria-labelledby="oss-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="oss-title">Open Source<span class="sec-count" id="oss-total-label"></span></h2>
+        <div class="head-links">
+          <button class="head-btn" type="button" id="oss-toggle-all" aria-expanded="false" aria-controls="oss-list">Expand all PRs</button>
+          <a class="head-link" href="https://github.com/pulls?q=is%3Apr+author%3AArshgill01+is%3Amerged+-user%3AArshgill01" target="_blank" rel="noopener">Live GitHub query ↗</a>
+        </div>
+      </div>
+      <div class="oss-list" id="oss-list"></div>
+      <div class="oss-foot" id="oss-foot"></div>
+    </section>
+
+    <div class="hatch-band" aria-hidden="true"></div>
+
+    <!-- Band 5: Experience & Honors (Calm Single-Column Typography) -->
+    <section class="band" id="experience" aria-labelledby="exp-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="exp-title">Experience</h2>
+      </div>
+      <div id="exp-wrap"></div>
+
+      <div id="honors">
+        <div class="sec-head sub-head">
+          <h2 class="sec-title">Honors &amp; Rankings</h2>
+          <span class="head-meta">2024 – 2026</span>
+        </div>
+        <ul class="honors-list" id="honors-list"></ul>
+      </div>
+    </section>
+
+    <div class="hatch-band" aria-hidden="true"></div>
+
+    <!-- Band 6: Selected Systems & ML Projects (Calm Single-Column Editorial Rows) -->
     <section class="band" id="projects" aria-labelledby="projects-title">
       <div class="sec-head">
         <h2 class="sec-title" id="projects-title">Systems &amp; ML Projects<span class="sec-count" id="proj-count"></span></h2>
@@ -314,40 +287,48 @@
           <a class="head-link" href="https://github.com/Arshgill01?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
         </div>
       </div>
-      <div class="proj-grid" id="proj-grid"></div>
+      <div class="proj-list" id="proj-list"></div>
     </section>
 
     <div class="hatch-band" aria-hidden="true"></div>
 
-    <!-- Band 5: GitHub Contributions Heatmap -->
+    <!-- Band 7: Technical Stack (Quiet 4-Row Typographic Table — Zero Pill Clutter) -->
+    <section class="band" id="stack" aria-labelledby="stack-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="stack-title">Technical Stack</h2>
+      </div>
+      <dl class="stack-rows" id="stack-rows"></dl>
+    </section>
+
+    <div class="hatch-band" aria-hidden="true"></div>
+
+    <!-- Band 8: GitHub Contributions Heatmap (Full-Width Unclipped 53-Week Grid) -->
     <section class="band" id="contributions" aria-labelledby="contrib-title">
       <div class="sec-head">
         <h2 class="sec-title" id="contrib-title">GitHub Contributions<span class="sec-count" id="hm-range"></span></h2>
         <span class="head-meta" id="hm-readout" aria-live="polite"></span>
       </div>
-      <div class="contrib-wrap">
-        <div class="hm-main">
-          <div class="hm-swipe">← scroll for earlier months</div>
-          <div class="hm-frame">
-            <svg class="hm-days" id="hm-days" aria-hidden="true"></svg>
-            <div class="hm-scroll" id="hm-scroll">
-              <svg class="hm-svg" id="hm-svg" role="group"></svg>
-            </div>
-          </div>
-          <div class="hm-bar">
-            <span id="hm-summary"></span>
-            <span class="hm-legend" title="Daily contribution quantiles: 0, 1–2, 3–6, 7–17, 18+">
-              0 <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 18+/day
-            </span>
-          </div>
-          <div class="sr-only">
-            <table aria-label="GitHub contributions summary">
-              <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-              <tbody id="hm-sr-body"></tbody>
-            </table>
+
+      <div class="hm-stats-strip" id="hm-stats"></div>
+
+      <div class="hm-main">
+        <div class="hm-swipe">← scroll for earlier months</div>
+        <div class="hm-frame">
+          <svg class="hm-days" id="hm-days" aria-hidden="true"></svg>
+          <div class="hm-scroll" id="hm-scroll">
+            <svg class="hm-svg" id="hm-svg" role="group"></svg>
           </div>
         </div>
-        <div class="hm-stats" id="hm-stats"></div>
+        <div class="hm-bar">
+          <span id="hm-summary"></span>
+          <span class="hm-legend" title="Daily contribution quantiles"></span>
+        </div>
+        <div class="sr-only">
+          <table aria-label="GitHub contributions summary">
+            <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+            <tbody id="hm-sr-body"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 

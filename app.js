@@ -97,7 +97,7 @@
   const printBtn = document.getElementById("print-btn");
   if (printBtn) printBtn.addEventListener("click", () => window.print());
 
-  // Band 1: 4-Cell KPI Strip (hydrated strictly from data.js)
+  // Band 1: 4-Cell KPI Strip
   const kpiStrip = document.getElementById("kpi-strip");
   if (kpiStrip) {
     const top1 = D.ossRepos[0];
@@ -107,8 +107,8 @@
     const restOss = ossTotal - top1.merged - top2.merged;
 
     kpiStrip.innerHTML = `
-      <a class="cell" href="${esc(D.rlUrl)}" target="_blank" rel="noopener">
-        <span class="k"><span>Live holds (Opus 5.5 hi)</span><span class="k-arr" aria-hidden="true">↗</span></span>
+      <a class="cell" href="#rl-proof">
+        <span class="k"><span>Live holds (Opus 5.5 hi)</span><span class="k-arr" aria-hidden="true">↓</span></span>
         <span class="v hold">${esc(rl.liveRange)}</span>
         <span class="m">${segs([`${liveHolds.length} live`, `${retiredCount}/${rl.scoredTasks} falsified`])}</span>
       </a>
@@ -130,7 +130,7 @@
     `;
   }
 
-  // Band 2 Left: RL Environments Mini 2-Lane Score Plot (exact 52 scored points from v6)
+  // Band 2: RL Environments Full-Width 2-Lane Score Plot (exact 52 scored points from v6)
   const rlCount = document.getElementById("rl-count");
   if (rlCount) rlCount.textContent = `(${rl.totalTasks} tasks · ${rl.domains} domains)`;
 
@@ -145,7 +145,7 @@
   if (rlReadout) rlReadout.textContent = defaultRlReadout;
 
   const rlFootMeta = document.getElementById("rl-foot-meta");
-  if (rlFootMeta) rlFootMeta.innerHTML = segs([`${rl.staticDrift} drift`, `${rl.staticMutants} + ${rl.desklineMutants} mutants`]);
+  if (rlFootMeta) rlFootMeta.innerHTML = segs([`${rl.staticDrift} static drift`, `${rl.staticMutants} + ${rl.desklineMutants} mutants`]);
 
   const rlBullets = document.getElementById("rl-bullets");
   if (rlBullets) {
@@ -176,27 +176,27 @@
   let lastRlW = 0;
   function renderRlMini(forceW) {
     if (!rlSvg) return;
-    const measuredW = forceW || Math.round(rlSvg.getBoundingClientRect().width) || 540;
-    const W = Math.max(296, Math.min(760, measuredW));
+    const measuredW = forceW || Math.round(rlSvg.getBoundingClientRect().width) || 850;
+    const W = Math.max(296, Math.min(900, measuredW));
     lastRlW = W;
-    const narrow = W < 420;
-    const L = narrow ? 10 : 12, R = W - (narrow ? 10 : 12);
+    const narrow = W < 440;
+    const L = narrow ? 10 : 14, R = W - (narrow ? 10 : 14);
     const x = (v) => L + ((R - L) * v) / 100;
-    const Y1 = narrow ? 56 : 62;
-    const sepY = Y1 + 14;
-    const Y2 = sepY + 52;
-    const H = Y2 + 22;
+    const Y1 = narrow ? 56 : 64;
+    const sepY = Y1 + 16;
+    const Y2 = sepY + 56;
+    const H = Y2 + 24;
     rlSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     rlSvg.innerHTML = "";
 
     const gx = x(40);
     svgEl("rect", { class: "hold-zone", x: L, y: 4, width: gx - L, height: sepY - 6, rx: 3 }, rlSvg);
     svgEl("line", { class: "gate-line", x1: gx, x2: gx, y1: 4, y2: sepY - 2 }, rlSvg);
-    svgEl("text", { class: "lane-lbl", x: L + 3, y: 14 }, rlSvg).textContent = narrow ? "HIGH" : "HIGH-EFFORT";
-    svgEl("text", { class: "gate-txt", x: gx + 5, y: 14 }, rlSvg).textContent = "≤40% gate";
-    svgEl("text", { class: "lane-lbl", x: L + 3, y: sepY + 12 }, rlSvg).textContent = narrow ? "MED / RETRO" : "MEDIUM / RETRO";
+    svgEl("text", { class: "lane-lbl", x: L + 4, y: 15 }, rlSvg).textContent = narrow ? "HIGH" : "HIGH-EFFORT";
+    svgEl("text", { class: "gate-txt", x: gx + 6, y: 15 }, rlSvg).textContent = "≤40% gate";
+    svgEl("text", { class: "lane-lbl", x: L + 4, y: sepY + 13 }, rlSvg).textContent = narrow ? "MED / RETRO" : "MEDIUM / RETRO";
     if (!narrow) {
-      svgEl("text", { class: "tick", x: x(82), y: sepY + 12, "text-anchor": "middle" }, rlSvg).textContent =
+      svgEl("text", { class: "tick", x: x(84), y: sepY + 13, "text-anchor": "middle" }, rlSvg).textContent =
         `${retiredCount} retired · ${retiredMinStr}–${retiredMaxStr}%`;
     }
 
@@ -204,40 +204,38 @@
     svgEl("line", { class: "lane-sep", x1: L, x2: R, y1: sepY, y2: sepY }, rlSvg);
     svgEl("line", { class: "ax", x1: L, x2: R, y1: Y2, y2: Y2 }, rlSvg);
 
-    // 10pp ticks matching rl-environments v6 (labeled every 20pp)
     for (let v = 0; v <= 100; v += 10) {
       const major = v % 20 === 0;
       svgEl("line", {
-        class: "ax", x1: x(v), x2: x(v), y1: Y2, y2: Y2 + (major ? 4.5 : 2.5),
+        class: "ax", x1: x(v), x2: x(v), y1: Y2, y2: Y2 + (major ? 5 : 2.5),
         "stroke-opacity": major ? "1" : "0.55"
       }, rlSvg);
       if (major) {
         const anc = v === 0 ? "start" : v === 100 ? "end" : "middle";
-        svgEl("text", { class: "tick", x: x(v), y: Y2 + 16, "text-anchor": anc }, rlSvg).textContent = `${v}%`;
+        svgEl("text", { class: "tick", x: x(v), y: Y2 + 17, "text-anchor": anc }, rlSvg).textContent = `${v}%`;
       }
     }
 
-    // 46 retired dots in 2pp bins; always multi-col inward pack at 100% & clamped strictly below sepY
+    // 46 retired dots: 2-col 100% stack grows rightward into right padding so bin 99 never collides
+    const binSize = W >= 620 ? 1 : 2;
     const bins = new Map();
     rl.retiredScores.forEach((sc) => {
-      const b = sc === 100 ? 100 : Math.min(98, Math.floor(sc / 2) * 2);
+      const b = sc === 100 ? 100 : Math.min(100 - binSize, Math.floor(sc / binSize) * binSize);
       bins.set(b, (bins.get(b) || 0) + 1);
     });
-    const rD = narrow ? 1.8 : 2.1, vStep = narrow ? 4.3 : 4.8, stepX = rD * 2 + 1.0;
+    const rD = narrow ? 1.8 : 2.3, vStep = narrow ? 4.4 : 5.2, stepX = rD * 2 + 1.2;
     bins.forEach((cnt, b) => {
-      const cols = b === 100 && cnt > 8 ? (narrow ? 3 : 2) : 1;
+      const cols = b === 100 && cnt > 8 ? 2 : 1;
       const perCol = Math.ceil(cnt / cols);
       for (let k = 0; k < cnt; k++) {
         const colIdx = Math.floor(k / perCol);
         const rowIdx = k % perCol;
-        const cx = cols > 1 ? x(100) - (cols - 1 - colIdx) * stepX : x(b);
+        const cx = cols > 1 ? x(100) + colIdx * stepX : x(b);
         const cy = Math.max(sepY + rD + 2, Y2 - rD - 2 - rowIdx * vStep);
         svgEl("circle", { class: "dot-s dead", cx: cx.toFixed(1), cy: cy.toFixed(1), r: rD }, rlSvg);
       }
     });
 
-    // All 6 featured points labeled on desktop (zero gate-line crossings & >=50px stem clearance);
-    // compact live-hold labels stay strictly inside <=40% zone on 360-430px mobile.
     const posCfg = narrow
       ? {
           tsgate:    { cy: Y1 - 4,  xAbs: L + 2,  ly: Y1 - 14.5, anc: "start", short: "24.4%", show: true },
@@ -248,12 +246,12 @@
           gogate2:   { cy: Y2 - 7,  show: false }
         }
       : {
-          tsgate:    { cy: Y1 - 4,  lx: -7,       ly: Y1 - 12,   anc: "end",   show: true },
-          typegate3: { cy: Y1 - 4,  lx: 6,        ly: Y1 - 27,   anc: "end",   show: true, stem: true },
-          tscheck2:  { cy: Y1 - 4,  xAbs: gx + 6, ly: Y1 - 28,   anc: "start", short: "40.05–62.60%", show: true, stem: "mid" },
-          deskline3: { cy: Y1 - 16, lx: 8,        ly: Y1 - 12.5, anc: "start", show: true },
-          rustgate2: { cy: Y2 - 7,  lx: -8,       ly: Y2 - 17,   anc: "end",   show: true },
-          gogate2:   { cy: Y2 - 7,  lx: 8,        ly: Y2 - 17,   anc: "start", show: true }
+          tsgate:    { cy: Y1 - 5,  lx: -9,       ly: Y1 - 12,   anc: "end",   show: true },
+          typegate3: { cy: Y1 - 5,  lx: 6,        ly: Y1 - 29,   anc: "end",   show: true, stem: true },
+          tscheck2:  { cy: Y1 - 5,  xAbs: gx + 8, ly: Y1 - 29,   anc: "start", short: "40.05–62.60%", show: true, stem: "mid" },
+          deskline3: { cy: Y1 - 18, lx: 10,       ly: Y1 - 14,   anc: "start", show: true },
+          rustgate2: { cy: Y2 - 7,  lx: -10,      ly: Y2 - 18,   anc: "end",   show: true },
+          gogate2:   { cy: Y2 - 7,  lx: 10,       ly: Y2 - 18,   anc: "start", show: true }
         };
 
     rl.featured.forEach((f, idx) => {
@@ -267,13 +265,13 @@
       if (f.rangeMin != null) {
         const wx = x(f.rangeMin);
         svgEl("line", { class: "whisk", x1: wx.toFixed(1), x2: cx.toFixed(1), y1: c.cy, y2: c.cy }, g);
-        svgEl("line", { class: "whisk", x1: wx.toFixed(1), x2: wx.toFixed(1), y1: c.cy - 3.5, y2: c.cy + 3.5 }, g);
+        svgEl("line", { class: "whisk", x1: wx.toFixed(1), x2: wx.toFixed(1), y1: c.cy - 4, y2: c.cy + 4 }, g);
       }
 
       if (c.show) {
         if (c.stem) {
           const sx = c.stem === "mid" && f.rangeMin != null ? x((f.rangeMin + f.score) / 2) : cx;
-          const sy1 = c.stem === "mid" ? c.cy - 1 : c.cy - 5;
+          const sy1 = c.stem === "mid" ? c.cy - 1 : c.cy - 6;
           svgEl("line", {
             x1: sx.toFixed(1), x2: sx.toFixed(1), y1: sy1, y2: c.ly + 2,
             stroke: f.status === "hold" ? "var(--hold)" : "var(--med)",
@@ -287,13 +285,13 @@
       }
 
       if (f.status === "med") {
-        const d = narrow ? 4.8 : 5.5;
+        const d = narrow ? 4.8 : 5.8;
         svgEl("polygon", {
           class: "dot-s med" + (f.regrade ? " regrade" : ""),
           points: `${cx},${c.cy - d} ${cx + d},${c.cy} ${cx},${c.cy + d} ${cx - d},${c.cy}`
         }, g);
       } else {
-        svgEl("circle", { class: `dot-s ${f.status}`, cx: cx.toFixed(1), cy: c.cy, r: narrow ? 4.5 : 5 }, g);
+        svgEl("circle", { class: `dot-s ${f.status}`, cx: cx.toFixed(1), cy: c.cy, r: narrow ? 4.5 : 5.3 }, g);
       }
 
       const show = () => { if (rlReadout) rlReadout.textContent = `${f.name} ${f.shown} · ${f.note}`; };
@@ -320,7 +318,7 @@
     });
   }
 
-  // Band 2 Right: CUIMS Clear Telemetry (real calendar-day x-axis + honest 0..320 y-axis)
+  // Band 3: CUIMS Clear Telemetry (real calendar-day x-axis + honest 0..320 y-axis)
   const cuimsVer = document.getElementById("cuims-ver");
   if (cuimsVer) cuimsVer.textContent = `(${ct.version})`;
 
@@ -374,10 +372,10 @@
     const tMax = Date.parse(pts[pts.length - 1].iso + "T00:00:00Z");
     const spanMs = Math.max(1, tMax - t0);
 
-    const measuredW = forceW || Math.round(cuimsSvg.getBoundingClientRect().width) || 520;
+    const measuredW = forceW || Math.round(cuimsSvg.getBoundingClientRect().width) || 500;
     const W = Math.max(296, Math.min(760, measuredW));
     lastCuimsW = W;
-    const H = 128, padL = 32, padR = 12, padT = 12, padB = 22;
+    const H = 140, padL = 32, padR = 12, padT = 12, padB = 22;
     const minY = 0, maxY = 320;
     const sxMs = (ms) => padL + ((ms - t0) / spanMs) * (W - padL - padR);
     const sx = (iso) => sxMs(Date.parse(iso + "T00:00:00Z"));
@@ -394,7 +392,6 @@
               <text x="${padL - 6}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--fg-3)" font-family="var(--mono)" font-size="11">${v}</text>`;
     }).join("");
 
-    // Derive intermediate calendar-day ticks directly from series start/end
     const fracs = W < 360 ? [0, 0.5, 1] : [0, 1 / 3, 2 / 3, 1];
     const xTicks = fracs.map((fr, idx) => {
       const ms = t0 + Math.round((spanMs * fr) / 86400000) * 86400000;
@@ -485,13 +482,15 @@
   renderBreak("cuims-os", "Users by OS", ct.osBreakdown);
   renderBreak("cuims-region", "Users by region", ct.regionBreakdown);
 
-  // Band 3 Left: Open Source (all 6 major repos + explicit +5 reconciliation = 41 exact)
+  // Band 4: Open Source (calm scannable rows with clean per-row & global PR toggles)
   const ossTotalLbl = document.getElementById("oss-total-label");
   if (ossTotalLbl) ossTotalLbl.textContent = `(${ossTotal} merged external PRs)`;
 
   const ossList = document.getElementById("oss-list");
   if (ossList) {
-    ossList.innerHTML = D.ossRepos.map((o) => {
+    ossList.innerHTML = D.ossRepos.map((o, idx) => {
+      const n = o.highlights.length;
+      const listId = `oss-prs-${idx}`;
       const prsHtml = o.highlights.map((p) =>
         `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="pr-num">#${p.num}</span>${esc(p.title)}</a></li>`
       ).join("");
@@ -502,10 +501,45 @@
             <span class="oss-meta">${o.merged} merged · ${esc(o.lang)}</span>
           </div>
           <p class="oss-sum">${esc(o.summary)}</p>
-          <ul class="pr-list">${prsHtml}</ul>
+          <button class="pr-toggle" type="button" aria-expanded="false" aria-controls="${listId}">
+            <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+            <span>${n} highlighted PR${n === 1 ? "" : "s"}</span>
+          </button>
+          <ul class="pr-list" id="${listId}" hidden>${prsHtml}</ul>
         </article>
       `;
     }).join("");
+
+    const toggleAllBtn = document.getElementById("oss-toggle-all");
+    const syncToggleAll = () => {
+      if (!toggleAllBtn) return;
+      const btns = [...ossList.querySelectorAll(".pr-toggle")];
+      const allOpen = btns.length > 0 && btns.every((b) => b.getAttribute("aria-expanded") === "true");
+      toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+      toggleAllBtn.textContent = allOpen ? "Collapse all PRs" : "Expand all PRs";
+    };
+
+    ossList.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest(".pr-toggle");
+      if (!btn) return;
+      const ul = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      if (ul) ul.hidden = open;
+      syncToggleAll();
+    });
+
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener("click", () => {
+        const nextOpen = toggleAllBtn.getAttribute("aria-expanded") !== "true";
+        ossList.querySelectorAll(".pr-toggle").forEach((btn) => {
+          btn.setAttribute("aria-expanded", String(nextOpen));
+          const ul = document.getElementById(btn.getAttribute("aria-controls"));
+          if (ul) ul.hidden = !nextOpen;
+        });
+        syncToggleAll();
+      });
+    }
   }
 
   const ossFoot = document.getElementById("oss-foot");
@@ -516,7 +550,7 @@
     `;
   }
 
-  // Band 3 Right: Experience + Honors + 2x2 Stack
+  // Band 5: Experience & Honors
   const expWrap = document.getElementById("exp-wrap");
   if (expWrap) {
     expWrap.innerHTML = D.experience.map((e) => `
@@ -526,7 +560,7 @@
           <span class="head-meta">${esc(e.period)}</span>
         </div>
         <ul class="exp-bullets">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-        <div class="tags">${e.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="exp-stack">${segs(e.tags)}</div>
       </article>
     `).join("");
   }
@@ -544,49 +578,39 @@
     `).join("");
   }
 
-  const stackGrid = document.getElementById("stack-grid");
-  if (stackGrid) {
-    stackGrid.innerHTML = D.stack.map((g) => `
-      <div class="stack-col">
-        <h3>${esc(g.group)}</h3>
-        <div class="tags">${g.items.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>
-      </div>
-    `).join("");
-  }
-
-  // Band 4: Selected Systems & ML Projects (5 builds + concise Full Archive links without repeating RL/CUIMS)
+  // Band 6: Selected Systems & ML Projects (calm single-column editorial list, zero pills)
   const projCount = document.getElementById("proj-count");
   if (projCount) projCount.textContent = `(${D.projects.length} builds + 2 flagship above)`;
 
-  const projGrid = document.getElementById("proj-grid");
-  if (projGrid) {
-    const cards = D.projects.map((p) => `
-      <article class="proj-card" id="proj-${esc(p.id)}">
+  const projList = document.getElementById("proj-list");
+  if (projList) {
+    projList.innerHTML = D.projects.map((p) => `
+      <article class="proj-row" id="proj-${esc(p.id)}">
         <div class="proj-top">
           <a class="proj-name" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>
-          <span class="head-meta">${esc(p.year)}</span>
+          <div class="proj-right">
+            <span class="proj-metric">${esc(p.metric)}</span>
+            <span class="head-meta">${esc(p.year)}</span>
+          </div>
         </div>
-        <div class="proj-metric">${esc(p.metric)}</div>
         <p class="proj-sum">${esc(p.summary)}</p>
-        <div class="proj-foot">
-          <div class="tags">${p.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-        </div>
+        <div class="proj-stack">${segs(p.stack)}</div>
       </article>
     `).join("");
-
-    const moreCard = `
-      <div class="proj-card proj-more">
-        <div class="proj-top"><span class="proj-name">Full Archive</span><span class="head-meta">GitHub</span></div>
-        <div class="more-links">
-          <a href="${esc(D.github)}?tab=repositories" target="_blank" rel="noopener">All GitHub Repositories ↗ <span>@${esc(D.handle)}</span></a>
-          <a href="${esc(mergedPrQuery)}" target="_blank" rel="noopener">Verify ${ossTotal} Merged External PRs ↗ <span>Live PR query</span></a>
-        </div>
-      </div>
-    `;
-    projGrid.innerHTML = cards + moreCard;
   }
 
-  // Band 5: Live GitHub Contribution Heatmap (pinned weekday SVG + empirical active-day quantiles + delegated events)
+  // Band 7: Technical Stack (quiet 4-row typographic table)
+  const stackRows = document.getElementById("stack-rows");
+  if (stackRows) {
+    stackRows.innerHTML = D.stack.map((g) => `
+      <div class="stack-row">
+        <dt>${esc(g.group)}</dt>
+        <dd>${segs(g.items)}</dd>
+      </div>
+    `).join("");
+  }
+
+  // Band 8: Live GitHub Contribution Heatmap (full-width unclipped 53-week grid)
   const activeDays = C.counts.filter((n) => n > 0).length;
   const restDays = C.counts.length - activeDays;
   const weeks = Math.ceil(C.counts.length / 7);
@@ -724,7 +748,6 @@
       cells.push(rect);
     }
 
-    // Delegated pointer/focus/click handlers (3 listeners total instead of 1,110)
     const showCell = (e) => {
       const cellEl = e.target.closest && e.target.closest(".hm-c");
       if (cellEl && hmReadout) hmReadout.textContent = cellEl.getAttribute("data-msg") || "";
@@ -755,8 +778,10 @@
     alignHmRecent();
   }
 
+  let printing = false;
   if (typeof ResizeObserver !== "undefined") {
     const ro = new ResizeObserver(() => {
+      if (printing) return;
       if (rlSvg) {
         const w1 = Math.round(rlSvg.getBoundingClientRect().width);
         if (w1 > 0 && Math.abs(w1 - lastRlW) >= 8) renderRlMini(w1);
@@ -793,14 +818,13 @@
   }
   if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
 
-  // Platform shortcut label without deprecated navigator.platform
   const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || "";
   if (!/(Mac|iPhone|iPad|iPod|Darwin)/i.test(plat)) {
     const k = document.getElementById("cmd-kbd");
     if (k) k.textContent = "Ctrl K";
   }
 
-  // Accessible Combobox Command Menu (⌘K) with ↑/↓/Enter/Esc + flagship keywords
+  // Accessible Combobox Command Menu (⌘K)
   const dialog = document.getElementById("cmdk");
   const input = document.getElementById("cmdk-input");
   const list = document.getElementById("cmdk-list");
@@ -922,12 +946,14 @@
   });
 
   window.addEventListener("beforeprint", () => {
+    printing = true;
     if (dialog && dialog.open) dialog.close();
-    renderRlMini(520);
-    renderCuimsChart(500);
+    renderRlMini(900);
+    renderCuimsChart(520);
     if (hmDays) { hmDays.style.width = ""; hmDays.style.height = ""; }
   });
   window.addEventListener("afterprint", () => {
+    printing = false;
     renderRlMini();
     renderCuimsChart();
     alignHmRecent();
